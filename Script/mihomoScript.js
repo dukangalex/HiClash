@@ -1338,13 +1338,13 @@ const rateRegionDefinitions = [
     name: lowRateRegionName,
     regex:
       /^(?!.*(?:剩|期)).*(?:(?<!\d)0\.[0-5]|(?<=[ \[\(|｜丨∣┃\-‐–—−－﹣])0[*×✕✖⨯⨉x倍])|(?:(?<=[ \[\(|｜丨∣┃\-‐–—−－﹣])[*×✕✖⨯⨉x]0(?=[ \)\]]|倍|$))|^(?!.*(?:客户端|软件)).*下载|低倍|免费|(?<![A-Za-z])free(?![A-Za-z])/i,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Available.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Available.svg',
   },
   {
     name: highRateRegionName,
     regex:
       /(?<=[ \[\(|｜丨∣┃\-‐–—−－﹣])((?:[*×✕✖⨯⨉x]\s*(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?)|(?:(?<![\d.])(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?\s*(?:倍|[*×✕✖⨯⨉x])))/i,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Airport.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Airport.svg',
   },
 ];
 // @shared:end rateRegionDefinitions
@@ -1356,7 +1356,7 @@ const homeRegionDefinitions = [
   {
     name: homeRegionName,
     regex: /家宽|住宅|原生\s*IP|家庭宽带|\bISP\b|\bRES\b|residential/i,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Server.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Server.svg',
   },
 ];
 
@@ -1372,7 +1372,7 @@ const ruleProviderCommonDomain = {
   interval: 86400,
   proxy: '默认代理', // 规则集经代理下载，不向 jsDelivr 暴露真实 IP
   header: {
-    'User-Agent': ['mihomo/1.19.32'],
+    'User-Agent': ['mihomo/1.19.34'],
   },
 };
 // @shared:end ruleProviderCommonDomain
@@ -1384,7 +1384,7 @@ const ruleProviderCommonIpcidr = {
   interval: 86400,
   proxy: '默认代理', // 规则集经代理下载，不向 jsDelivr 暴露真实 IP
   header: {
-    'User-Agent': ['mihomo/1.19.32'],
+    'User-Agent': ['mihomo/1.19.34'],
   },
 };
 // @shared:end ruleProviderCommonIpcidr
@@ -1512,7 +1512,7 @@ const urlTestBaseOption = {
   type: 'url-test',
   tolerance: 50,
   'exclude-type': 'DIRECT',
-  icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Auto.svg',
+  icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Auto.svg',
   hidden: true,
 };
 // @shared:end urlTestBaseOption
@@ -1523,7 +1523,7 @@ const loadBalanceBaseOption = {
   type: 'load-balance',
   strategy: 'sticky-sessions',
   'exclude-type': 'DIRECT',
-  icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/RoundRobin.svg',
+  icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/RoundRobin.svg',
   hidden: true,
 };
 
@@ -1533,19 +1533,19 @@ const baseGroups = [
     name: '手动选择',
     baseOption: selectBaseOption,
     includeAll: true,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Static.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Static.svg',
   },
   {
     name: '自动选择',
     baseOption: urlTestBaseOption,
     includeAll: true,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Auto.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Auto.svg',
   },
   {
     name: '负载均衡',
     baseOption: loadBalanceBaseOption,
     includeAll: true,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/RoundRobin.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/RoundRobin.svg',
   },
   {
     name: '故障转移',
@@ -1553,10 +1553,10 @@ const baseGroups = [
       ...groupBaseOption,
       type: 'fallback',
       'exclude-type': 'DIRECT',
-      icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Auto.svg',
+      icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Auto.svg',
     },
     includeAll: true,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Auto.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Auto.svg',
   },
 ];
 
@@ -1574,7 +1574,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/googlefcm.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Fcm.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/FCM.svg',
     rules: ['RULE-SET,googlefcm,FCM'],
   },
   {
@@ -1588,7 +1588,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/youtube.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/YouTube.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/YouTube.svg',
     rules: ['RULE-SET,youtube,YouTube'],
   },
   {
@@ -1608,7 +1608,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geoip/google.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Google.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Google.svg',
     rules: ['RULE-SET,google,Google', 'RULE-SET,google_ip,Google,no-resolve'],
   },
   {
@@ -1624,7 +1624,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/anthropic.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Proxy.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Proxy.svg',
     rules: [
       // 官方 geosite:anthropic：anthropic.com、claude.ai/com/dev、clau.de、mcp、usercontent。
       'RULE-SET,anthropic,Claude',
@@ -1652,7 +1652,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/category-ai-!cn.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/ChatGPT.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/ChatGPT.svg',
     rules: [
       'RULE-SET,ai,AI',
       'DOMAIN,cdn.usefathom.com,AI',
@@ -1671,7 +1671,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/github.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/GitHub.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/GitHub.svg',
     rules: ['RULE-SET,github,GitHub'],
   },
   {
@@ -1685,7 +1685,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/microsoft.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Microsoft.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Microsoft.svg',
     rules: ['RULE-SET,microsoft,Microsoft'],
   },
   {
@@ -1699,7 +1699,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/apple.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Apple.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Apple.svg',
     rules: ['RULE-SET,apple,Apple'],
   },
   {
@@ -1719,7 +1719,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geoip/telegram.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Telegram.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Telegram.svg',
     rules: ['RULE-SET,telegram,Telegram', 'RULE-SET,telegram_ip,Telegram,no-resolve'],
   },
   {
@@ -1733,7 +1733,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/steam.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Steam.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Steam.svg',
     rules: ['RULE-SET,steam,Steam'],
   },
   {
@@ -1748,7 +1748,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/tiktok.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/TikTok.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/TikTok.svg',
     rules: ['RULE-SET,tiktok,TikTok'],
   },
   {
@@ -1768,7 +1768,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geoip/twitter.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Twitter.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Twitter.svg',
     rules: ['RULE-SET,twitter,Twitter', 'RULE-SET,twitter_ip,Twitter,no-resolve'],
   },
   {
@@ -1788,7 +1788,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geoip/facebook.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Meta.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Meta.svg',
     rules: ['RULE-SET,meta,Meta', 'RULE-SET,facebook_ip,Meta,no-resolve'],
   },
   {
@@ -1802,7 +1802,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/line.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Line.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Line.svg',
     rules: ['RULE-SET,line,Line'],
   },
   {
@@ -1822,7 +1822,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geoip/netflix.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Netflix.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Netflix.svg',
     rules: ['RULE-SET,netflix,Netflix', 'RULE-SET,netflix_ip,Netflix,no-resolve'],
   },
   {
@@ -1836,7 +1836,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/category-emby.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Emby.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Emby.svg',
     rules: [
       'RULE-SET,emby,Emby',
       'DOMAIN-SUFFIX,mb3admin.com,Emby',
@@ -1862,7 +1862,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/pikpak.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Pikpak.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/PikPak.svg',
     rules: ['RULE-SET,pikpak,PikPak'],
   },
   {
@@ -1876,7 +1876,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/spotify.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Spotify.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Spotify.svg',
     rules: ['RULE-SET,spotify,Spotify'],
   },
   {
@@ -1891,7 +1891,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/category-cryptocurrency.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Bitcoin.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Bitcoin.svg',
     rules: ['RULE-SET,cryptocurrency,Crypto'],
   },
   {
@@ -1906,21 +1906,30 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/ehentai.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Ehentai.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/EHentai.svg',
     rules: ['RULE-SET,ehentai,EHentai'],
   },
   {
     name: '远控工具',
     baseOption: selectBaseOption,
     fixedProxies: ['默认代理', 'DIRECT', 'REJECT-DROP'],
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Remote.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Remote.svg',
     rules: [
+      // T336 二版拆分（按目标判别）：真机样本证实，手机经本机 Tailscale
+      // 出口节点转发的流量在核心里就是 tailscaled.exe 自己的出站连接，
+      // 源地址是 TUN 本地地址（198.18.0.1），按来源判别（SRC-IP）走不通。
+      // 改按目标拆：Tailscale 自家基础设施域名与 WireGuard 数据面端口
+      // （41641）留在远控工具组；tailscale 进程规则删除，其余 tailscaled
+      // 流量（即手机转发流量）回落正常规则链，不再被远控组一并带走。
+      'DOMAIN-SUFFIX,tailscale.com,远控工具',
+      'DOMAIN-SUFFIX,tailscale.io,远控工具',
+      'DOMAIN-SUFFIX,ts.net,远控工具',
+      'AND,((PROCESS-NAME-WILDCARD,*tailscale*),(DST-PORT,41641)),远控工具',
       'PROCESS-NAME-WILDCARD,*AnyDesk*,远控工具',
       'PROCESS-NAME-WILDCARD,*ToDesk*,远控工具',
       'PROCESS-NAME-WILDCARD,*TeamViewer*,远控工具',
       'PROCESS-NAME-WILDCARD,*RustDesk*,远控工具',
       'PROCESS-NAME-WILDCARD,*rustdesk*,远控工具',
-      'PROCESS-NAME-WILDCARD,*tailscale*,远控工具',
       'PROCESS-NAME-WILDCARD,*zerotier*,远控工具',
       'PROCESS-NAME-WILDCARD,*ngrok*,远控工具',
       'PROCESS-NAME-WILDCARD,*frpc*,远控工具',
@@ -1942,7 +1951,7 @@ const serviceConfigs = [
         'path-in-bundle': 'geo/geosite/category-ads-all.mrs',
       },
     },
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/AdBlock.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/AdBlock.svg',
     rules: ['RULE-SET,adblockmihomolite,AdBlock'],
   },
 ];
@@ -2346,7 +2355,7 @@ function buildRegionGroups(filteredProxies, customProxies) {
     generatedRegionGroups.push(
       ...createRegionGroup(
         '其他节点',
-        'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/WorldMap.svg',
+        'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/WorldMap.svg',
         otherProxies,
       ),
     );
@@ -2399,7 +2408,7 @@ function buildCustomizeGroups(filteredProxies, customizeList = customizeProxies)
     ...selectBaseOption,
     name: chainEnabled ? '链式落地' : '自建节点',
     proxies: customProxyNames,
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Server.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Server.svg',
   };
 
   return {
@@ -2437,7 +2446,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
           ...selectBaseOption,
           name: dialerProxyName,
           proxies: filteredProxyNames,
-          icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Bypass.svg',
+          icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Bypass.svg',
         }
       : null;
 
@@ -2446,21 +2455,21 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       ...selectBaseOption,
       name: '默认代理',
       proxies: allProxiesNames,
-      icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Proxy.svg',
+      icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Proxy.svg',
     };
     const finalRuleProviders = { ...baseRuleProviders };
     const directGroup = {
       ...selectBaseOption,
       name: '直连',
       proxies: [...directProxies.map((p) => p.name)],
-      icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/China.svg',
+      icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/China.svg',
       hidden: true,
     };
     const globalGroup = {
       ...selectBaseOption,
       name: 'GLOBAL',
       proxies: ['默认代理', ...customGroupNames, ...(chainGroup ? [chainGroup.name] : [])],
-      icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Global.svg',
+      icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Global.svg',
     };
     return {
       globalGroup,
@@ -2476,7 +2485,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
     ...selectBaseOption,
     name: '默认代理',
     proxies: [...groupNamesOfSelect, ...baseGroupNames, ...customGroupNames],
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Proxy.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Proxy.svg',
   });
 
   const orderedServiceConfigs = [
@@ -2522,14 +2531,14 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
     name: '漏网之鱼',
     proxies: ['默认代理', ...groupNamesOfSelect],
     'default-selected': '默认代理',
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Stack.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Stack.svg',
   });
 
   const directGroup = {
     ...selectBaseOption,
     name: '直连',
     proxies: [...directProxies.map((p) => p.name)],
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/China.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/China.svg',
     hidden: hideManualSelectGroupEnabled,
   };
 
@@ -2542,7 +2551,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       ...(chainGroup ? [chainGroup.name] : []),
       ...generatedRegionGroups.map((g) => g.name),
     ],
-    icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Global.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/Global.svg',
   };
 
   return { globalGroup, functionalGroups, functionalRules, finalRuleProviders, chainGroup, directGroup };
@@ -3033,6 +3042,33 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
       'rule-set:private',
       'rule-set:fakeip_filter',
       'rule-set:cn',
+      // T429（T420 D11）：与 App 副本内联补集对齐——连通性检测、
+      // 品牌路由器后台、NTP 三类 real-ip 小批（T325 在 App 侧先行
+      // 落地，本次回同步源仓，两处不得再分叉）。
+      'DOMAIN-SUFFIX,msftconnecttest.com',
+      'DOMAIN-SUFFIX,msftncsi.com',
+      'DOMAIN,captive.apple.com',
+      'DOMAIN,connectivitycheck.gstatic.com',
+      'DOMAIN-SUFFIX,gstatic.com',
+      'DOMAIN-SUFFIX,asusrouter.com',
+      'DOMAIN-SUFFIX,router.asus.com',
+      'DOMAIN-SUFFIX,tplinkwifi.net',
+      'DOMAIN-SUFFIX,tendawifi.com',
+      'DOMAIN-SUFFIX,routerlogin.com',
+      'DOMAIN-SUFFIX,tplogin.cn',
+      'DOMAIN-SUFFIX,hiwifi.com',
+      'DOMAIN-SUFFIX,phicomm.me',
+      'DOMAIN-SUFFIX,local.adguard.org',
+      'DOMAIN-SUFFIX,plex.direct',
+      'DOMAIN-SUFFIX,ts.net',
+      'DOMAIN-SUFFIX,pool.ntp.org',
+      'DOMAIN-SUFFIX,ntp.org',
+      'DOMAIN-SUFFIX,ntp.aliyun.com',
+      'DOMAIN-SUFFIX,ntp1.aliyun.com',
+      'DOMAIN-SUFFIX,ntp.tencent.com',
+      'DOMAIN-SUFFIX,ntp.ubuntu.com',
+      'DOMAIN-SUFFIX,time.nist.gov',
+      'DOMAIN,time.cloudflare.com',
       ...(minimalModeEnabled ? [] : activeRuleOptions['FCM'] ? ['rule-set:googlefcm'] : []),
       ...proxyFakeIpFilter,
     ],
@@ -3086,7 +3122,7 @@ const securityBaseline = {
   'etag-support': true,
   'external-controller': '127.0.0.1:19090',
   'external-ui': 'ui',
-  'external-ui-url': 'https://github.com/Zephyruso/zashboard/releases/download/v3.29.1/dist.zip',
+  'external-ui-url': 'https://github.com/dukangalex/angelamihomo-geo/releases/download/core-bundle-2026.12/zash.zip',
   'geodata-mode': false,
   'geodata-loader': 'memconservative',
   'geosite-matcher': 'succinct',

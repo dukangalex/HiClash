@@ -254,3 +254,28 @@ Start-Process -FilePath "<python.exe>" -ArgumentList '-m','http.server','8765','
 `AdBlock, Airport, America, Apple, Auto, Available, Bitcoin, Bypass, ChatGPT, China, Ehentai, Emby, Fcm, Global, Google, HongKong, Japan, Line, Meta, Microsoft, Netflix, Pikpak, Proxy, Remote, RoundRobin, Server, Singapore, Spotify, Stack, Static, Steam, Taiwan, Telegram, TikTok, Twitter, WorldMap, YouTube`
 
 每个文件里都已烘焙好 `translate(tx ty) scale(s)`，需要复现规则时直接读该文件的 `transform` 即可。
+
+---
+
+## 8. App 托管脚本 DNS 正本治理（T431，2026-11-30 定版）
+
+- AngelaMihomo App 内置副本 `assets/scripts/managed.js` 的
+  `buildDnsAndHostsConfig` 是 **App 侧正本**（带
+  `@shared:begin/end buildDnsAndHostsConfig` 标记）；本仓
+  `Script/*.js` 的同名函数是独立产品面，**不反向覆盖** App 正本，
+  本仓的 shared 同步（sync-shared.js）也不含该块。
+- 两仓只共享一份 DNS 契约：`Script/tools/app-dns-expectations.json`
+  （禁 `direct-nameserver-follow-policy`、nameserver-policy 只许
+  国内九条、direct-nameserver 四条国内 DoH、geo-update-interval
+  168）。改 App 正本的 DNS 行为时若有意变更契约，同步改这份
+  expectations 并在提交说明写明。
+- 漂移检查：`node Script/tools/check-app-dns-drift.js`
+  （可传 App managed.js 路径或设 `APP_MANAGED_JS`）；契约不符
+  退出码 1。缘起：T417/T419——源仓早已删掉的 follow-policy 因
+  无人同步在 App 副本存活数月，导致直连测速被境外解析拖慢。
+- 图标口径（T424）：脚本组图标一律用
+  `raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/`
+  前缀（文件名大小写以该仓为准：FCM、EHentai、PikPak），不再用
+  jsDelivr 镜像。面板 external-ui 用自有数据仓 zash 包
+  （angelamihomo-geo core-bundle），UA 版本随内核正式版走
+  （当前 mihomo/1.19.34）。
