@@ -90,6 +90,7 @@ function main(config) {
     use: names.slice(),
     'exclude-filter': PROVIDER_EXCLUDE_FILTER,
     'exclude-type': 'DIRECT|REJECT|REJECT-DROP|PASS',
+    'empty-fallback': 'REJECT',
     icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Global.svg',
   });
 
@@ -103,6 +104,7 @@ function main(config) {
     interval: 300,
     tolerance: 50,
     lazy: true,
+    'empty-fallback': 'REJECT',
     icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Auto.svg',
   });
 
@@ -133,6 +135,7 @@ function main(config) {
       filter: filter,
       'exclude-filter': PROVIDER_EXCLUDE_FILTER,
       'exclude-type': 'DIRECT|REJECT|REJECT-DROP|PASS',
+      'empty-fallback': 'REJECT',
       icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/WorldMap.svg',
     });
 
@@ -147,6 +150,7 @@ function main(config) {
       interval: 300,
       tolerance: 50,
       lazy: true,
+      'empty-fallback': 'REJECT',
       icon: 'https://fastly.jsdelivr.net/gh/dukangalex/HiClash@assets-v2/Icons/svg/Auto.svg',
     });
   }
@@ -163,6 +167,17 @@ function main(config) {
       }
     }
     if (!hasMatch) output.rules = output.rules.concat(['MATCH,HiClash-自动选择']);
+  }
+
+  // 失败关闭兜底：provider 动态组的成员在运行时聚合，机场缺某地区、
+  // provider 拉取失败或被过滤器全滤掉时成员会变空；内核对缺失
+  // empty-fallback 的组默认回落 COMPATIBLE（即直连）。本脚本生成与
+  // 注入的每个组都必须显式带 REJECT，原配置自带的组同样补齐，
+  // 保证产物里不存在无 empty-fallback 的组。
+  for (let i = 0; i < groups.length; i++) {
+    if (hasObject(groups[i]) && groups[i]['empty-fallback'] == null) {
+      groups[i]['empty-fallback'] = 'REJECT';
+    }
   }
 
   output['proxy-groups'] = groups;

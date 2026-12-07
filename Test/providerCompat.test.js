@@ -43,6 +43,18 @@ assert.ok(
     return group.name === 'HiClash-故障转移' && group['empty-fallback'] === 'REJECT';
   }),
 );
+// T575 回归断言：产物里每个组（含原配置自带的组）都必须显式带
+// empty-fallback: REJECT。provider 动态组运行时变空时，缺此字段的组
+// 会被内核默认回落 COMPATIBLE（直连）——V1 漏洞不得复活。
+const groupsMissingEf = result['proxy-groups'].filter(function (group) {
+  return group['empty-fallback'] !== 'REJECT';
+});
+assert.deepStrictEqual(
+  groupsMissingEf.map(function (group) { return group.name; }),
+  [],
+  'groups missing empty-fallback REJECT: ' +
+    groupsMissingEf.map(function (group) { return group.name; }).join(', '),
+);
 assert.strictEqual(result.rules[result.rules.length - 1], 'MATCH,默认代理');
 
 console.log('providerCompat: PASS');
