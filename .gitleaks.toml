@@ -1,0 +1,50 @@
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+# Subscription URLs with an embedded token, e.g. https://host/subscribe?token=...
+[[rules]]
+id = "subscription-url"
+description = "Subscription URL with embedded token"
+regex = '''https?://[^\s"'<>]+[?&](?:token|subscribe|sub_token|access_token)=[A-Za-z0-9_\-]{8,}'''
+keywords = ["token=", "subscribe", "access_token="]
+
+# Subscription URLs with the token in the path, e.g. https://host/sub/<token>
+[[rules]]
+id = "subscription-path"
+description = "Subscription URL with token in path"
+regex = '''https?://[^\s"'<>]+/(?:subscribe|sub)/[A-Za-z0-9_\-]{16,}'''
+keywords = ["/subscribe/", "/sub/"]
+
+# UUIDs are proxy credentials in this ecosystem; flag the shape.
+[[rules]]
+id = "uuid-credential"
+description = "UUID (proxy credential shape)"
+regex = '''\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b'''
+
+# Well-known token prefixes (belt and suspenders over the default ruleset).
+[[rules]]
+id = "token-prefix"
+description = "Well-known token prefixes"
+regex = '''\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b|\bgithub_pat_[A-Za-z0-9_]{22,}\b|\bglpat-[A-Za-z0-9_\-]{20,}\b|\bxox[baprs]-[A-Za-z0-9\-]{10,}\b|\bAKIA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_\-]{35}\b|\bsk-[A-Za-z0-9]{32,}\b|\btskey-(?:api|auth|client)-[A-Za-z0-9\-]{10,}\b|AGE-SECRET-KEY-1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{58}'''
+keywords = ["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "glpat-", "xox", "AKIA", "AIza", "sk-", "tskey-", "AGE-SECRET-KEY-"]
+
+# WireGuard private key assignments in config snippets.
+[[rules]]
+id = "wireguard-private-key"
+description = "WireGuard private key assignment"
+regex = '''(?i)private_?key\s*[:=]\s*["']?[A-Za-z0-9+/]{43}='''
+keywords = ["private"]
+
+[allowlist]
+description = "Placeholder values and this config itself"
+paths = [
+  '''\.gitleaks\.toml$''',
+]
+regexes = [
+  '''^00000000-0000-0000-0000-000000000000$''',
+  '''^123e4567-e89b-12d3-a456-426614174000$''',
+  '''^a{8}-a{4}-a{4}-a{4}-a{12}$''',
+  '''^1{8}-1{4}-1{4}-1{4}-1{12}$''',
+]
