@@ -18,19 +18,21 @@ const tags = collectTags(repoRoot);
 assert.equal(tags.size, 1, '引用了多个资源版本: ' + JSON.stringify(Object.fromEntries(tags)));
 const [tag] = [...tags.keys()];
 assert.match(tag, TAG_PATTERN, '资源引用必须是 assets-vN 版本 tag，而不是分支: ' + tag);
-assert.ok(tags.get(tag) > 50, '引用数量异常偏少，可能漏改');
+// 图标已整体迁 angelamihomo-icons 仓（脚本 T420/T424、Config 模板 2026-12-25 对齐），
+// 本仓资源引用只剩 provider 脚本的规则集等少数几处。
+assert.ok(tags.get(tag) >= 5, '引用数量异常偏少，可能漏改');
 
-// 2. 仍引用本仓资源的配置文件必须使用当前资源版本；两份主脚本的组图标已迁
-//    angelamihomo-icons 仓（T420/T424，见 AGENT.md §8），改校验其图标前缀，
-//    且不得再残留本仓图标引用。共享块源文件只受第 1 条约束。
-const ICONS_PREFIX = 'raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/';
+// 2. 两份主脚本与 Config 模板的组图标已迁 angelamihomo-icons 仓，校验其图标
+//    前缀且不得再残留本仓图标引用；仍引用本仓资源的文件必须使用当前资源版本。
+//    共享块源文件只受第 1 条约束。
+const ICONS_PREFIX = 'raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/';
 for (const file of BASE_FILES) {
   const text = fs.readFileSync(path.join(repoRoot, file), 'utf8');
-  if (file === 'Script/Script.js' || file === 'Script/mihomoScript.js') {
+  if (file === 'Script/mihomoScriptProvider.js') {
+    assert.ok(text.includes(`dukangalex/HiClash@${tag}/`), file + ' 没有使用当前资源版本 ' + tag);
+  } else {
     assert.ok(text.includes(ICONS_PREFIX), file + ' 没有使用 angelamihomo-icons 图标前缀');
     assert.ok(!text.includes('dukangalex/HiClash@'), file + ' 仍残留本仓资源引用');
-  } else {
-    assert.ok(text.includes(`dukangalex/HiClash@${tag}/`), file + ' 没有使用当前资源版本 ' + tag);
   }
 }
 
