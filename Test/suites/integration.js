@@ -3,6 +3,101 @@
 const groupByName = (groups, name) => groups.find((g) => g.name === name);
 const proxyNames = (proxies) => proxies.map((p) => p.name);
 
+/** --- 简化首命中模拟（T336 二版判别验证用）---
+ * 只实现本组场景涉及的规则类型：DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD /
+ * PROCESS-NAME-WILDCARD / SRC-IP-CIDR / DST-PORT / IP-CIDR / MATCH 与
+ * AND/OR/NOT 逻辑规则。RULE-SET、GEOIP 等需外部数据或 DNS 解析的规则按
+ * 不命中处理——本组场景的目标均不落在服务块之前的规则集覆盖范围内，
+ * 结论只用于远控组拆分判别，不冒充完整规则引擎。 */
+function wildcardMatch(pattern, value) {
+  const re = new RegExp(
+    '^' +
+      pattern
+        .split('*')
+        .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('.*') +
+      '$',
+    'i',
+  );
+  return re.test(value);
+}
+function ipInCidr(ip, cidr) {
+  if (!ip || ip.includes(':')) return false;
+  const [net, bitsStr] = cidr.split('/');
+  if (net.includes(':')) return false;
+  const bits = parseInt(bitsStr, 10);
+  const toNum = (s) => s.split('.').reduce((a, o) => a * 256 + parseInt(o, 10), 0);
+  const mask = bits === 0 ? 0 : (~0 << (32 - bits)) >>> 0;
+  return (toNum(ip) & mask) === (toNum(net) & mask);
+}
+function matchSimpleRule(type, value, conn) {
+  switch (type) {
+    case 'DOMAIN':
+      return !!conn.host && conn.host.toLowerCase() === value.toLowerCase();
+    case 'DOMAIN-SUFFIX':
+      return (
+        !!conn.host &&
+        (conn.host.toLowerCase() === value.toLowerCase() || conn.host.toLowerCase().endsWith('.' + value.toLowerCase()))
+      );
+    case 'DOMAIN-KEYWORD':
+      return !!conn.host && conn.host.toLowerCase().includes(value.toLowerCase());
+    case 'PROCESS-NAME-WILDCARD':
+      return !!conn.process && wildcardMatch(value, conn.process);
+    case 'SRC-IP-CIDR':
+      return ipInCidr(conn.srcIp, value);
+    case 'DST-PORT': {
+      if (conn.dstPort == null) return false;
+      if (value.includes('-')) {
+        const [a, b] = value.split('-').map(Number);
+        return conn.dstPort >= a && conn.dstPort <= b;
+      }
+      return conn.dstPort === parseInt(value, 10);
+    }
+    case 'NETWORK':
+      return !!conn.network && conn.network.toLowerCase() === value.toLowerCase();
+    case 'IP-CIDR':
+    case 'IP-CIDR6':
+      return ipInCidr(conn.dstIp, value);
+    default:
+      return false;
+  }
+}
+function firstHitRule(rules, conn) {
+  for (const rule of rules) {
+    const logicMatch = rule.match(/^(AND|OR|NOT),(\(.+\))\s*,\s*([^,]+)$/);
+    if (logicMatch) {
+      const content = logicMatch[2].slice(1, -1);
+      const conds = [];
+      let depth = 0;
+      let cur = '';
+      for (const ch of content) {
+        if (ch === '(') {
+          depth++;
+          if (depth > 1) cur += ch;
+        } else if (ch === ')') {
+          depth--;
+          if (depth === 0) {
+            conds.push(cur);
+            cur = '';
+          } else cur += ch;
+        } else if (depth >= 1) cur += ch;
+      }
+      const results = conds.map((c) => {
+        const i = c.indexOf(',');
+        return matchSimpleRule(c.slice(0, i), c.slice(i + 1), conn);
+      });
+      const ok =
+        logicMatch[1] === 'AND' ? results.every(Boolean) : logicMatch[1] === 'OR' ? results.some(Boolean) : !results[0];
+      if (ok) return { rule, target: logicMatch[3] };
+      continue;
+    }
+    const parts = rule.split(',');
+    if (parts[0] === 'MATCH') return { rule, target: parts[1] };
+    if (matchSimpleRule(parts[0], parts[1], conn)) return { rule, target: parts[2] };
+  }
+  return null;
+}
+
 /** 临时修改 ruleOptionsEnable 的若干选项，执行完成后恢复，避免污染后续用例 */
 function withOptions(api, patch, fn) {
   const saved = {};
@@ -209,6 +304,92 @@ function runIntegrationTests(h, api, meta, fx, loadScript, scriptFile) {
         h.assert(p.proxy !== 'DIRECT', name + ' 规则集不应直连下载');
       }
     }
+  });
+  h.test('T336 二版拆分：按目标判别，tailscale 进程规则删除，远控组构成不变', () => {
+    const out = api.main(fx.typicalSubscription());
+    const rules = out.rules;
+    // 一版的来源前置规则与 tailscale 进程规则必须彻底删除（死规则不留）
+    h.assert(
+      !rules.some((r) => r.includes('SRC-IP-CIDR,100.64.0.0/10')),
+      '不应再有 SRC-IP-CIDR,100.64.0.0/10 来源前置规则',
+    );
+    h.assert(!rules.includes('PROCESS-NAME-WILDCARD,*tailscale*,远控工具'), '不应再有 *tailscale* 进程规则');
+    // 四条目标判别规则存在、唯一、有序，紧邻远控进程规则组之前
+    const splitRules = [
+      'DOMAIN-SUFFIX,tailscale.com,远控工具',
+      'DOMAIN-SUFFIX,tailscale.io,远控工具',
+      'DOMAIN-SUFFIX,ts.net,远控工具',
+      'AND,((PROCESS-NAME-WILDCARD,*tailscale*),(DST-PORT,41641)),远控工具',
+    ];
+    splitRules.forEach((r) => {
+      h.assertEqual(rules.filter((x) => x === r).length, 1, '拆分规则应有且仅有一条: ' + r);
+    });
+    const anchorIdx = rules.indexOf(splitRules[0]);
+    splitRules.forEach((r, i) => {
+      h.assertEqual(rules[anchorIdx + i], r, '拆分规则应保持规格顺序: ' + r);
+    });
+    // 远控组其余 12 条进程规则原样、有序，紧随拆分规则
+    const remoteProcessRules = [
+      'PROCESS-NAME-WILDCARD,*AnyDesk*,远控工具',
+      'PROCESS-NAME-WILDCARD,*ToDesk*,远控工具',
+      'PROCESS-NAME-WILDCARD,*TeamViewer*,远控工具',
+      'PROCESS-NAME-WILDCARD,*RustDesk*,远控工具',
+      'PROCESS-NAME-WILDCARD,*rustdesk*,远控工具',
+      'PROCESS-NAME-WILDCARD,*zerotier*,远控工具',
+      'PROCESS-NAME-WILDCARD,*ngrok*,远控工具',
+      'PROCESS-NAME-WILDCARD,*frpc*,远控工具',
+      'PROCESS-NAME-WILDCARD,*frps*,远控工具',
+      'PROCESS-NAME-WILDCARD,*cloudflared*,远控工具',
+      'PROCESS-NAME-WILDCARD,*natapp*,远控工具',
+      'PROCESS-NAME-WILDCARD,*nblink*,远控工具',
+    ];
+    remoteProcessRules.forEach((r, i) => {
+      h.assertEqual(rules[anchorIdx + splitRules.length + i], r, '远控进程规则应紧随拆分规则且保持原序: ' + r);
+    });
+    // 远控组选项与默认值不变（T289 定版）
+    const remote = groupByName(out['proxy-groups'], '远控工具');
+    h.assertEqual(
+      JSON.stringify(remote.proxies),
+      JSON.stringify(['默认代理', 'DIRECT', 'REJECT-DROP']),
+      '远控工具选项应保持 默认代理/DIRECT/REJECT-DROP',
+    );
+  });
+  h.test('T336 二版拆分：首命中模拟（转发流量回落正常链，Tailscale 自家流量留远控组）', () => {
+    const out = api.main(fx.typicalSubscription());
+    const rules = out.rules;
+    // 真机样本形态：转发流量在核心里是 tailscaled.exe 出站、源为 TUN 本地地址
+    const forwarded = { process: 'tailscaled.exe', srcIp: '198.18.0.1' };
+    // (a) tailscaled + 境外普通域名：不进远控组，落默认代理链入口
+    const a = firstHitRule(rules, { ...forwarded, host: 'ip.sb', dstPort: 443, network: 'tcp' });
+    h.assert(a && a.target !== '远控工具', '转发流量不应命中远控工具，实际: ' + (a && a.rule));
+    const aGroup = groupByName(out['proxy-groups'], a.target);
+    const aEntry = aGroup ? aGroup['default-selected'] || aGroup.proxies[0] : a.target;
+    h.assertEqual(aEntry, '默认代理', '转发流量应落默认代理链入口，实际入口: ' + aEntry);
+    // (b) tailscaled + Tailscale 控制面域名：进远控组
+    const b = firstHitRule(rules, {
+      ...forwarded,
+      host: 'controlplane.tailscale.com',
+      dstPort: 443,
+      network: 'tcp',
+    });
+    h.assertEqual(b && b.target, '远控工具', 'Tailscale 控制面应命中远控工具，实际: ' + (b && b.rule));
+    // (c) tailscaled + WireGuard 数据面端口 41641（UDP）：进远控组
+    const c = firstHitRule(rules, {
+      ...forwarded,
+      host: 'peer.example.com',
+      dstPort: 41641,
+      network: 'udp',
+    });
+    h.assertEqual(c && c.target, '远控工具', 'WireGuard 数据面应命中远控工具，实际: ' + (c && c.rule));
+    // (d) AnyDesk + 任意域名：仍进远控组
+    const d = firstHitRule(rules, {
+      process: 'AnyDesk.exe',
+      host: 'example.com',
+      dstPort: 443,
+      network: 'tcp',
+      srcIp: '198.18.0.1',
+    });
+    h.assertEqual(d && d.target, '远控工具', 'AnyDesk 应命中远控工具，实际: ' + (d && d.rule));
   });
   h.test('冷启动优化：记住策略选择与 fake-ip、懒测速、mips 栈', () => {
     const out = api.main(fx.typicalSubscription());
