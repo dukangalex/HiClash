@@ -55,6 +55,36 @@ function validateGeneratedConfig(config, label) {
   assert(config['bind-address'] === '127.0.0.1', label + ': inbound bind address must remain loopback-only');
   assert(config['external-controller'] === '127.0.0.1:19090', label + ': external controller must stay loopback-only');
 
+  const routingRules = Array.isArray(config.rules) ? config.rules : [];
+  assert(
+    routingRules[0] === 'IP-CIDR,127.0.0.0/8,DIRECT,no-resolve' &&
+      routingRules[1] === 'IP-CIDR6,::1/128,DIRECT,no-resolve',
+    label + ': loopback rules must remain the first routing rules',
+  );
+  const privateRuleIndex = routingRules.indexOf('RULE-SET,private,直连');
+  const cnRuleIndex = routingRules.indexOf('RULE-SET,geolocation-cn,直连');
+  assert(privateRuleIndex === 2, label + ': private rule must follow the loopback rules');
+  assert(cnRuleIndex > privateRuleIndex, label + ': China direct rule must follow private rule');
+  for (const rule of [
+    'AND,((NETWORK,UDP),(DST-PORT,3478-3497)),REJECT',
+    'AND,((NETWORK,UDP),(DST-PORT,5349)),REJECT',
+    'AND,((NETWORK,UDP),(DST-PORT,19302-19309)),REJECT',
+    'AND,((NETWORK,TCP),(DST-PORT,3478-3497)),REJECT',
+    'AND,((NETWORK,TCP),(DST-PORT,5349)),REJECT',
+  ]) {
+    assert(routingRules.includes(rule), label + ': WebRTC/STUN protection rule missing: ' + rule);
+  }
+  assert(
+    routingRules.includes(
+      'AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,cn),(RULE-SET,cn_ip,no-resolve)))))),REJECT',
+    ),
+    label + ': foreign QUIC protection rule missing',
+  );
+  assert(
+    routingRules[routingRules.length - 1] === 'MATCH,漏网之鱼',
+    label + ': normal-mode final rule must remain MATCH,漏网之鱼',
+  );
+
   const fallback = config['proxy-groups']?.find((group) => group.name === '故障转移');
   assert(fallback?.type === 'fallback', label + ': 故障转移 must use fallback strategy type');
 
