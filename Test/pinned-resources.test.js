@@ -14,7 +14,8 @@ const yaml = require('js-yaml');
 
 const root = path.join(__dirname, '..');
 const OFFICIAL = 'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/';
-const PINNED_UI = /^https:\/\/github\.com\/Zephyruso\/zashboard\/releases\/download\/v\d+\.\d+\.\d+\/dist\.zip$/;
+const PINNED_UI =
+  /^https:\/\/github\.com\/(Zephyruso\/zashboard\/releases\/download\/v\d+\.\d+\.\d+\/dist|dukangalex\/angelamihomo-geo\/releases\/download\/core-bundle-\d{4}\.\d{2}\/zash)\.zip$/;
 
 function check(label, config) {
   const providers = config['rule-providers'];

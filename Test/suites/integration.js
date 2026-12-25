@@ -627,7 +627,7 @@ function runIntegrationTests(h, api, meta, fx, loadScript, scriptFile) {
       Object.values(out['rule-providers']).every((p) => !String(p.url).includes('127.0.0.1')),
       '规则集不应再指向本机 subconverter',
     );
-    h.assertEqual(out['rule-providers'].private.header['User-Agent'][0], 'mihomo/1.19.32');
+    h.assertEqual(out['rule-providers'].private.header['User-Agent'][0], 'mihomo/1.19.36');
   });
   h.test('关闭 AI 分流组 → 移除组/规则/规则集', () =>
     withOptions(api, { AI: false }, () => {

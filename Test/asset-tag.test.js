@@ -20,11 +20,18 @@ const [tag] = [...tags.keys()];
 assert.match(tag, TAG_PATTERN, '资源引用必须是 assets-vN 版本 tag，而不是分支: ' + tag);
 assert.ok(tags.get(tag) > 50, '引用数量异常偏少，可能漏改');
 
-// 2. 脚本与配置文件都必须使用当前资源版本（共享块源文件未必含有图标 URL，
-//    它们只受第 1 条约束：若有引用，就必须与其他文件是同一个 tag）。
+// 2. 仍引用本仓资源的配置文件必须使用当前资源版本；两份主脚本的组图标已迁
+//    angelamihomo-icons 仓（T420/T424，见 AGENT.md §8），改校验其图标前缀，
+//    且不得再残留本仓图标引用。共享块源文件只受第 1 条约束。
+const ICONS_PREFIX = 'raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/';
 for (const file of BASE_FILES) {
   const text = fs.readFileSync(path.join(repoRoot, file), 'utf8');
-  assert.ok(text.includes(`dukangalex/HiClash@${tag}/`), file + ' 没有使用当前资源版本 ' + tag);
+  if (file === 'Script/Script.js' || file === 'Script/mihomoScript.js') {
+    assert.ok(text.includes(ICONS_PREFIX), file + ' 没有使用 angelamihomo-icons 图标前缀');
+    assert.ok(!text.includes('dukangalex/HiClash@'), file + ' 仍残留本仓资源引用');
+  } else {
+    assert.ok(text.includes(`dukangalex/HiClash@${tag}/`), file + ' 没有使用当前资源版本 ' + tag);
+  }
 }
 
 // 3. 引用的资源文件必须真实存在于仓库中（tag 只是版本，路径必须对）。

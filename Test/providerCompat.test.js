@@ -50,10 +50,16 @@ const groupsMissingEf = result['proxy-groups'].filter(function (group) {
   return group['empty-fallback'] !== 'REJECT';
 });
 assert.deepStrictEqual(
-  groupsMissingEf.map(function (group) { return group.name; }),
+  groupsMissingEf.map(function (group) {
+    return group.name;
+  }),
   [],
   'groups missing empty-fallback REJECT: ' +
-    groupsMissingEf.map(function (group) { return group.name; }).join(', '),
+    groupsMissingEf
+      .map(function (group) {
+        return group.name;
+      })
+      .join(', '),
 );
 assert.strictEqual(result.rules[result.rules.length - 1], 'MATCH,默认代理');
 

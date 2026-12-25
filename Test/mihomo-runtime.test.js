@@ -9,7 +9,7 @@ const { loadScript } = require('./lib/loader');
 const fx = require('./lib/fixtures');
 
 const MIHOMO_BIN = process.env.MIHOMO_BIN;
-const MIHOMO_VERSION = 'v1.19.34';
+const MIHOMO_VERSION = 'v1.19.36';
 
 if (!MIHOMO_BIN) {
   throw new Error('MIHOMO_BIN is required');
@@ -24,7 +24,7 @@ const fixture = fx.typicalSubscription();
 const config = api.main(fixture);
 assert(
   config.proxies.some((proxy) => proxy.type === 'vmess' && proxy.cipher === 'auto'),
-  'vmess nodes must gain cipher=auto so mihomo v1.19.34 can parse the profile',
+  'vmess nodes must gain cipher=auto so mihomo v1.19.36 can parse the profile',
 );
 
 function assert(condition, message) {
@@ -64,13 +64,13 @@ function validateGeneratedConfig(config, label) {
     Array.isArray(remote.proxies) &&
       remote.proxies.includes('REJECT-DROP') &&
       remote.proxies.includes('默认代理') &&
-      !remote.proxies.includes('直连'),
-    label + ': 远控工具 must offer proxy/REJECT-DROP only, never DIRECT',
+      remote.proxies.includes('DIRECT'),
+    label + ': 远控工具 must offer proxy/DIRECT/REJECT-DROP (T289)',
   );
   assert(
     config.rules?.includes('PROCESS-NAME-WILDCARD,*AnyDesk*,远控工具') &&
       config.rules?.includes('PROCESS-NAME-WILDCARD,*RustDesk*,远控工具') &&
-      config.rules?.includes('PROCESS-NAME-WILDCARD,*tailscale*,远控工具'),
+      config.rules?.includes('AND,((PROCESS-NAME-WILDCARD,*tailscale*),(DST-PORT,41641)),远控工具'),
     label + ': remote-control process rules missing',
   );
 
@@ -168,4 +168,4 @@ try {
   fs.rmSync(tempDir, { recursive: true, force: true });
 }
 
-// Runtime validation is pinned to the official v1.19.34 release binary in CI.
+// Runtime validation is pinned to the official v1.19.36 release binary in CI.

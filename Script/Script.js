@@ -1311,7 +1311,7 @@ const ruleProviderCommonDomain = {
   interval: 86400,
   proxy: '默认代理', // 规则集经代理下载，不向 jsDelivr 暴露真实 IP
   header: {
-    'User-Agent': ['mihomo/1.19.34'],
+    'User-Agent': ['mihomo/1.19.36'],
   },
 };
 // @shared:end ruleProviderCommonDomain
@@ -1323,7 +1323,7 @@ const ruleProviderCommonIpcidr = {
   interval: 86400,
   proxy: '默认代理', // 规则集经代理下载，不向 jsDelivr 暴露真实 IP
   header: {
-    'User-Agent': ['mihomo/1.19.34'],
+    'User-Agent': ['mihomo/1.19.36'],
   },
 };
 // @shared:end ruleProviderCommonIpcidr
@@ -2136,7 +2136,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       ...selectBaseOption,
       name: '直连',
       proxies: [...directProxies.map((p) => p.name)],
-      icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/China.svg',
+      icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/CN.svg',
       hidden: true,
     };
     const globalGroup = {
@@ -2211,7 +2211,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
     ...selectBaseOption,
     name: '直连',
     proxies: [...directProxies.map((p) => p.name)],
-    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/China.svg',
+    icon: 'https://raw.githubusercontent.com/dukangalex/angelamihomo-icons/main/icon/svg/common/CN.svg',
     hidden: hideManualSelectGroupEnabled,
   };
 
@@ -2709,7 +2709,36 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
     'enhanced-mode': 'fake-ip',
     'fake-ip-range': '198.18.0.1/15',
     'fake-ip-range6': '2001:2::1/48',
-    'fake-ip-filter': ['rule-set:private', 'rule-set:fakeip_filter', 'rule-set:cn', /* T429 内联补集与正本对齐 */ 'DOMAIN-SUFFIX,msftconnecttest.com', 'DOMAIN-SUFFIX,msftncsi.com', 'DOMAIN,captive.apple.com', 'DOMAIN,connectivitycheck.gstatic.com', 'DOMAIN-SUFFIX,gstatic.com', 'DOMAIN-SUFFIX,asusrouter.com', 'DOMAIN-SUFFIX,router.asus.com', 'DOMAIN-SUFFIX,tplinkwifi.net', 'DOMAIN-SUFFIX,tendawifi.com', 'DOMAIN-SUFFIX,routerlogin.com', 'DOMAIN-SUFFIX,tplogin.cn', 'DOMAIN-SUFFIX,hiwifi.com', 'DOMAIN-SUFFIX,phicomm.me', 'DOMAIN-SUFFIX,local.adguard.org', 'DOMAIN-SUFFIX,plex.direct', 'DOMAIN-SUFFIX,ts.net', 'DOMAIN-SUFFIX,pool.ntp.org', 'DOMAIN-SUFFIX,ntp.org', 'DOMAIN-SUFFIX,ntp.aliyun.com', 'DOMAIN-SUFFIX,ntp1.aliyun.com', 'DOMAIN-SUFFIX,ntp.tencent.com', 'DOMAIN-SUFFIX,ntp.ubuntu.com', 'DOMAIN-SUFFIX,time.nist.gov', 'DOMAIN,time.cloudflare.com', ...proxyFakeIpFilter],
+    'fake-ip-filter': [
+      'rule-set:private',
+      'rule-set:fakeip_filter',
+      'rule-set:cn',
+      /* T429 内联补集与正本对齐 */ 'DOMAIN-SUFFIX,msftconnecttest.com',
+      'DOMAIN-SUFFIX,msftncsi.com',
+      'DOMAIN,captive.apple.com',
+      'DOMAIN,connectivitycheck.gstatic.com',
+      'DOMAIN-SUFFIX,gstatic.com',
+      'DOMAIN-SUFFIX,asusrouter.com',
+      'DOMAIN-SUFFIX,router.asus.com',
+      'DOMAIN-SUFFIX,tplinkwifi.net',
+      'DOMAIN-SUFFIX,tendawifi.com',
+      'DOMAIN-SUFFIX,routerlogin.com',
+      'DOMAIN-SUFFIX,tplogin.cn',
+      'DOMAIN-SUFFIX,hiwifi.com',
+      'DOMAIN-SUFFIX,phicomm.me',
+      'DOMAIN-SUFFIX,local.adguard.org',
+      'DOMAIN-SUFFIX,plex.direct',
+      'DOMAIN-SUFFIX,ts.net',
+      'DOMAIN-SUFFIX,pool.ntp.org',
+      'DOMAIN-SUFFIX,ntp.org',
+      'DOMAIN-SUFFIX,ntp.aliyun.com',
+      'DOMAIN-SUFFIX,ntp1.aliyun.com',
+      'DOMAIN-SUFFIX,ntp.tencent.com',
+      'DOMAIN-SUFFIX,ntp.ubuntu.com',
+      'DOMAIN-SUFFIX,time.nist.gov',
+      'DOMAIN,time.cloudflare.com',
+      ...proxyFakeIpFilter,
+    ],
     'default-nameserver': defaultDNS,
     'proxy-server-nameserver': proxyServerDNS,
     ...(Object.keys(proxyServerPolicy).length > 0 && {
@@ -2933,7 +2962,8 @@ function main(config) {
     newConfig['external-controller'] = config['external-controller'].trim();
   }
   newConfig['external-ui'] = 'ui';
-  newConfig['external-ui-url'] = 'https://github.com/dukangalex/angelamihomo-geo/releases/download/core-bundle-2026.12/zash.zip';
+  newConfig['external-ui-url'] =
+    'https://github.com/dukangalex/angelamihomo-geo/releases/download/core-bundle-2026.12/zash.zip';
 
   newConfig['profile'] = {
     'store-selected': true,

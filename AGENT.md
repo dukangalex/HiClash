@@ -278,4 +278,4 @@ Start-Process -FilePath "<python.exe>" -ArgumentList '-m','http.server','8765','
   前缀（文件名大小写以该仓为准：FCM、EHentai、PikPak），不再用
   jsDelivr 镜像。面板 external-ui 用自有数据仓 zash 包
   （angelamihomo-geo core-bundle），UA 版本随内核正式版走
-  （当前 mihomo/1.19.34）。
+  （当前 mihomo/1.19.36）。

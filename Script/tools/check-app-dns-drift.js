@@ -21,23 +21,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..', '..');
-const expectations = JSON.parse(
-  fs.readFileSync(path.join(__dirname, 'app-dns-expectations.json'), 'utf8'),
-);
+const expectations = JSON.parse(fs.readFileSync(path.join(__dirname, 'app-dns-expectations.json'), 'utf8'));
 
 const managedPath =
   process.argv[2] ||
   process.env.APP_MANAGED_JS ||
-  path.join(
-    root,
-    '..',
-    '..',
-    'angelamihomo-work',
-    't371-worktree',
-    'assets',
-    'scripts',
-    'managed.js',
-  );
+  path.join(root, '..', '..', 'angelamihomo-work', 't371-worktree', 'assets', 'scripts', 'managed.js');
 
 const problems = [];
 if (!fs.existsSync(managedPath)) {
@@ -82,22 +71,13 @@ for (const key of expectations.forbiddenKeys) {
 const policyKeys = Object.keys(dns['nameserver-policy'] || {}).sort();
 const expectedKeys = [...expectations.nameserverPolicyKeys].sort();
 if (JSON.stringify(policyKeys) !== JSON.stringify(expectedKeys)) {
-  problems.push(
-    `nameserver-policy 键集漂移：实际 ${JSON.stringify(policyKeys)}，契约 ${JSON.stringify(expectedKeys)}`,
-  );
+  problems.push(`nameserver-policy 键集漂移：实际 ${JSON.stringify(policyKeys)}，契约 ${JSON.stringify(expectedKeys)}`);
 }
-if (
-  JSON.stringify(dns['direct-nameserver']) !==
-  JSON.stringify(expectations.directNameserver)
-) {
-  problems.push(
-    `direct-nameserver 漂移：实际 ${JSON.stringify(dns['direct-nameserver'])}`,
-  );
+if (JSON.stringify(dns['direct-nameserver']) !== JSON.stringify(expectations.directNameserver)) {
+  problems.push(`direct-nameserver 漂移：实际 ${JSON.stringify(dns['direct-nameserver'])}`);
 }
 if (out['geo-update-interval'] !== expectations.geoUpdateInterval) {
-  problems.push(
-    `geo-update-interval 漂移：实际 ${out['geo-update-interval']}，契约 ${expectations.geoUpdateInterval}`,
-  );
+  problems.push(`geo-update-interval 漂移：实际 ${out['geo-update-interval']}，契约 ${expectations.geoUpdateInterval}`);
 }
 
 if (problems.length) {

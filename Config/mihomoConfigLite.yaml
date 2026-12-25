@@ -171,7 +171,7 @@ rule_providers_common:
       format: mrs,
       interval: 86400,
       proxy: 默认代理,
-      header: { User-Agent: ['mihomo/1.19.32'] },
+      header: { User-Agent: ['mihomo/1.19.36'] },
     }
   rule_providers_ip:
     &rule_providers_ip {
@@ -180,7 +180,7 @@ rule_providers_common:
       format: mrs,
       interval: 86400,
       proxy: 默认代理,
-      header: { User-Agent: ['mihomo/1.19.32'] },
+      header: { User-Agent: ['mihomo/1.19.36'] },
     }
 
 # 定义 Rule Providers
